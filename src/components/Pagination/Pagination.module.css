@@ -1,0 +1,30 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 16px auto 40px;
+  padding: 0 16px;
+}
+
+.pagination button {
+  min-width: 42px;
+  height: 44px;
+  margin-left: -1px;
+  padding: 0 10px;
+  border: 1px solid #61bb61;
+  background-color: white;
+  color: #399339;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background-color: #edf9ed;
+}
+
+.pagination button:disabled {
+  background-color: #61bb61;
+  color: white;
+  cursor: default;
+}

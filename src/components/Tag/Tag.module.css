@@ -1,0 +1,15 @@
+@import '@fontsource/source-sans-pro/600.css';
+
+.tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 16px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background-color: white;
+  color: #aaa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}

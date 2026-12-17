@@ -1,0 +1,50 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 812px;
+  margin: 0 auto;
+  padding: 10px 16px;
+}
+
+.brand {
+  color: #61bb61;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+  text-decoration: none;
+}
+
+.header ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header nav a {
+  display: block;
+  padding: 8px 4px;
+  color: #333;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.header nav a:hover,
+.header nav a:focus-visible {
+  color: #327432;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 420px) {
+  .header {
+    flex-direction: column;
+  }
+}
