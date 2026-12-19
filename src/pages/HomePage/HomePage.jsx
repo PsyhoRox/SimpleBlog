@@ -19,7 +19,10 @@ export default function HomePage() {
   const offset = (currentPage - 1) * limit
   // Принимаем Api для статей
   useEffect(() => {
-    fetch(`https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`)
+    const controller = new AbortController()
+    fetch(`https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`, {
+      signal: controller.signal,
+    })
       .then((response) => {
         if (response.ok === false) {
           throw new Error()
@@ -31,12 +34,19 @@ export default function HomePage() {
         setArticles(data.articles)
         setArticlesCount(data.articlesCount)
       })
-      .catch(() => {
-        setError('Failed to load articles')
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          setError('Failed to load articles')
+        }
       })
       .finally(() => {
-        setLoading(false)
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
       })
+    return () => {
+      controller.abort()
+    }
   }, [offset])
   //Переключение страниц
   function handlePageChange(page) {
