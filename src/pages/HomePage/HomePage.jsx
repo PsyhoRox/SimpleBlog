@@ -5,18 +5,24 @@ import PopularTags from '../../components/PopularTags/PopularTags'
 import ArticleList from '../../components/ArticleList/ArticleList'
 
 export default function HomePage() {
+  const limit = 3
+
   //Статьи
   const [articles, setArticles] = useState([])
+
   //Загрузка
   const [loading, setLoading] = useState(true)
+
   // Ошибка
   const [error, setError] = useState('')
+
   // Страницы
   const [currentPage, setCurrentPage] = useState(1)
   const [articlesCount, setArticlesCount] = useState(0)
-  const limit = 3
+
   const totalPages = Math.ceil(articlesCount / limit)
   const offset = (currentPage - 1) * limit
+
   // Принимаем Api для статей
   useEffect(() => {
     const controller = new AbortController()
@@ -48,12 +54,14 @@ export default function HomePage() {
       controller.abort()
     }
   }, [offset])
+
   //Переключение страниц
   function handlePageChange(page) {
     setLoading(true)
     setError('')
     setCurrentPage(page)
   }
+
   return (
     <>
       <Banner />

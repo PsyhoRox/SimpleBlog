@@ -1,0 +1,92 @@
+.page {
+  max-width: 512px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.page h1 {
+  text-align: center;
+  font-size: 44px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.page form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page input,
+.page textarea {
+  font: inherit;
+  color: #333;
+  width: 100%;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+.page textarea {
+  min-height: 102px;
+  padding: 16px;
+  resize: vertical;
+}
+
+.page :focus-visible {
+  outline: 2px solid #327432;
+  outline-offset: 2px;
+}
+
+.page [aria-invalid='true'] {
+  border-color: #c93030;
+}
+
+.page p {
+  margin: -8px 0 0;
+  color: #b42323;
+}
+
+.page button {
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save {
+  align-self: flex-end;
+  background-color: #61bb61;
+  color: white;
+  font-size: 18px;
+  padding: 10px 13px;
+  border: none;
+}
+
+.save:hover {
+  background-color: #388538;
+}
+
+.logout {
+  margin-top: 16px;
+  background-color: white;
+  color: #c93030;
+  border: 1px solid #e55;
+  font-size: 13px;
+  padding: 7px 15px;
+}
+
+.logout:hover {
+  background-color: #fff2f2;
+}
+
+.page button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+  .page h1 {
+    font-size: 36px;
+  }
+}

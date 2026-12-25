@@ -29,11 +29,25 @@
 }
 
 .header nav a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
   padding: 8px 4px;
   color: #333;
   line-height: 18px;
   text-decoration: none;
+}
+
+.header nav a:has(img) {
+  padding-block: 3px;
+}
+
+.header img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .header nav a:hover,

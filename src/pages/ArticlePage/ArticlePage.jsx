@@ -37,6 +37,7 @@ export default function ArticlePage() {
     return <p>{error}</p>
   }
   return (
+    //Статья
     <article className={styles.article}>
       <header>
         <h1>{article.title}</h1>
